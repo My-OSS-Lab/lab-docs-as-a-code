@@ -1,0 +1,7 @@
+[project]
+name = "code"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "mkdocs-material>=9.8.2",
+]

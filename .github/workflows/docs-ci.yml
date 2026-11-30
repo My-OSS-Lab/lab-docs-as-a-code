@@ -1,0 +1,53 @@
+name: Documentation Quality & Deploy CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  lint-and-check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@b4ffde65f43974241556e3740474545000443e06 # pinned SHA v4.1.1
+
+      # 1. Quét lỗi cú pháp Markdown
+      - name: Markdown Linting
+        uses: nosborn/github-action-markdown-cli@v3.3.0
+        with:
+          files: "docs/ README.md CONTRIBUTING.md"
+
+      # 2. Quét liên kết hỏng (Link Checker - 404)
+      - name: Check Broken Links (Lychee)
+        uses: lycheeverse/lychee-action@v1.9.0
+        with:
+          args: --verbose --no-progress './docs/**/*.md' './README.md'
+        env:
+          GITHUB_TOKEN: ${ secrets.GITHUB_TOKEN }
+
+  deploy-docs:
+    needs: lint-and-check-links
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@b4ffde65f43974241556e3740474545000443e06
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install MkDocs Material
+        run: |
+          uv venv
+          uv pip install mkdocs-material
+
+      # 3. Tự động Build & Deploy lên nhánh gh-pages
+      - name: Deploy to GitHub Pages
+        run: uv run mkdocs gh-deploy --force

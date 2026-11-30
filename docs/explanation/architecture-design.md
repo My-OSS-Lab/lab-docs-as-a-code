@@ -33,6 +33,7 @@ Do đó, `AutoCleaner` đặt `numeric_strategy = "median"` làm mặc định �
 Từ phiên bản 1.2.0, PyDataClean tích hợp thuật toán tự động phát hiện ngoại lai bằng phương pháp khoảng tứ phân vị (IQR) thay vì phương pháp Z-Score.
 
 ### Cơ chế hoạt động của IQR
+
 1. Tính điểm phân vị 25% ($Q_1$) và 75% ($Q_3$).
 2. Xác định độ trải giữa: $\text{IQR} = Q_3 - Q_1$.
 3. Xác định ngưỡng biên:
@@ -41,6 +42,7 @@ Từ phiên bản 1.2.0, PyDataClean tích hợp thuật toán tự động phá
 4. Mọi điểm dữ liệu nằm ngoài đoạn $[\text{Lower Bound}, \text{Upper Bound}]$ sẽ được đánh dấu là Outlier.
 
 ### Tại sao không dùng Z-Score mặc định?
+
 - **Z-Score** phụ thuộc vào Mean và Standard Deviation. Khi tập dữ liệu đã có outlier sẵn, chính Mean và Std bị sai lệch, dẫn tới hiện tượng *che giấu ngoại lai (masking effect)*.
 - **IQR** dựa trên thứ hạng (rank-based), hoàn toàn phi tham số (non-parametric) và hoạt động tốt trên mọi hình dạng phân phối dữ liệu.
 
@@ -50,7 +52,8 @@ Từ phiên bản 1.2.0, PyDataClean tích hợp thuật toán tự động phá
 
 Tại phiên bản 1.2.0, dự án đã giải quyết sự cố **Memory Leak khi đọc và xử lý tệp CSV > 1GB (#38)** và cập nhật NumPy lên phiên bản `1.26.4`.
 
-### Những thay đổi kiến trúc chính:
+### Những thay đổi kiến trúc chính
+
 - **Tận dụng cơ chế Copy-on-Write (CoW) của Pandas 2.0:** Tránh việc sao chép mảng dữ liệu ngầm (implicit defensive copies) khi thực hiện các phép lọc giá trị null hay gán nhãn.
 - **Quản lý bộ nhớ đệm với NumPy 1.26.4:** Khắc phục triệt để lỗi tràn bộ nhớ đệm (buffer overflow) trong các phép toán vector hóa trên mảng số lớn.
 - **Chunk-friendly Processing:** Bộ suy diễn schema tính toán thống kê theo từng khối dữ liệu nếu kích thước vượt quá ngưỡng RAM khả dụng, giúp giảm đỉnh sử dụng bộ nhớ (peak memory consumption) tới 60%.

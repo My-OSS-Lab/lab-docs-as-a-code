@@ -1,6 +1,6 @@
 # 🚀 PyDataClean: Thư viện làm sạch dữ liệu tự động cho Python
 
-![CI Status](https://github.com/my-org/pydataclean/workflows/CI/badge.svg)
+![CI Status](https://github.com/My-OSS-Lab/lab-docs-as-a-code/actions/workflows/docs-ci.yml/badge.svg)
 ![Coverage](https://img.shields.io/badge/coverage-95%25-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![PyPI Version](https://img.shields.io/badge/pypi-v1.2.0-orange)
@@ -31,7 +31,7 @@ uv pip install pydataclean
 
 ## 📚 Tài liệu chi tiết
 
-Đọc tài liệu đầy đủ tại: https://my-org.github.io/pydataclean/
+Đọc tài liệu đầy đủ tại: <https://my-org.github.io/pydataclean/>
 
 ## 🤝 Đóng góp
 

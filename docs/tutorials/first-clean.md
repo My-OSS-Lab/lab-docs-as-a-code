@@ -77,6 +77,7 @@ uv run python tutorial_demo.py
 ```
 
 **Kết quả thu được:**
+
 - Các cột dạng số như `age` và `income` đã được tự động điền giá trị khuyết (mặc định theo trung vị hoặc trung bình của cột).
 - Các cột phân loại/chuỗi như `name` được điền giá trị đại diện (mặc định là giá trị xuất hiện nhiều nhất hoặc nhãn `"Unknown"`).
 - Toàn bộ dữ liệu sạch sẵn sàng đưa vào mô hình phân tích hoặc Machine Learning mà không phát sinh ngoại lệ `NaN`.
@@ -86,5 +87,6 @@ uv run python tutorial_demo.py
 ## 5. Tiếp theo là gì?
 
 Chúc mừng bạn đã hoàn thành pipeline làm sạch dữ liệu đầu tiên! Tiếp theo, bạn có thể tham khảo:
+
 - Cần tự định nghĩa cách xử lý null cho từng cột? Đọc [How-To: Xử lý giá trị Null riêng](file:///Volumes/Data/Leon/SchoolStudy/DUT_Bachelor/Year4FirstTerm/OSS/BaiThucHanh11/Code/docs/how-to/handle-custom-null.md).
 - Tra cứu danh sách các tham số của AutoCleaner? Xem [Reference: API AutoCleaner](file:///Volumes/Data/Leon/SchoolStudy/DUT_Bachelor/Year4FirstTerm/OSS/BaiThucHanh11/Code/docs/reference/api-autocleaner.md).

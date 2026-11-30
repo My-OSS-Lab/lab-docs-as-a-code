@@ -8,7 +8,7 @@ Tài liệu được xây dựng và tổ chức theo chuẩn kiến trúc tài 
 
 ## 🧭 Cấu trúc tài liệu (Diátaxis Framework)
 
-```
+```text
 docs/
 ├── index.md                  # Trang chủ giới thiệu
 ├── tutorials/
